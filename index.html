@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldRate.in - Gold & Silver Rates India</title>
+<meta name="description" content="Daily gold and silver rates in India with a jewellery price calculator in Tamil and English.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1019;color:#f5f5f5;font-family:Arial,sans-serif}
+header{background:#111a27;padding:20px;border-bottom:1px solid #343d4a}
+.logo{font-size:27px;font-weight:bold;color:#e9bd64}
+.logo span{color:white}
+header p{color:#aab2c0;margin-bottom:0}
+nav{display:flex;gap:10px;padding:14px;justify-content:center;flex-wrap:wrap}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px}
+nav button{background:#202b3b;color:white}
+nav button.active{background:#c79b43;color:#111}
+.container{max-width:950px;margin:auto;padding:15px}
+.date{color:#aab2c0;text-align:center;margin:10px}
+.heading{text-align:center;color:#e9bd64;margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#172233;border:1px solid #344257;border-radius:13px;padding:18px;text-align:center}
+.card h3{color:#d9b66d;margin:5px}
+.price{font-size:25px;font-weight:bold;margin:13px 0;color:white}
+.unit{font-size:12px;color:#aab2c0}
+.note{color:#aab2c0;text-align:center;font-size:13px}
+.panel{background:#172233;border:1px solid #344257;border-radius:14px;padding:20px;margin-top:22px}
+.panel h2{color:#e9bd64;margin-top:0}
+label{display:block;margin:13px 0 7px;color:#cbd3df}
+input,select{width:100%;padding:13px;border:1px solid #526078;background:#0c1420;color:white;border-radius:8px}
+.primary{background:#c99e4b;color:#111;font-weight:bold;width:100%;margin-top:18px}
+.result{background:#243449;padding:18px;border-radius:10px;margin-top:15px;line-height:1.8}
+.result strong{color:#f0cb77;font-size:22px}
+.admin{background:#202c3d;color:white;border:1px solid #65738a}
+footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
+.hidden{display:none}
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.card{padding:12px 5px}
+.price{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GOLD<span>RATE</span>.IN</div>
+<p id="tagline">India Gold & Silver Market Rates</p>
+</header>
+
+<nav>
+<button class="active" onclick="showSection('home',this)">Home</button>
+<button onclick="showSection('calculator',this)">Calculator</button>
+<button onclick="showSection('admin',this)">Rate Update</button>
+<button onclick="toggleLanguage()">தமிழ் / English</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+<p class="date" id="today"></p>
+<h2 class="heading" id="rateTitle">Today's Gold Rates</h2>
+
+<div class="grid">
+<div class="card">
+<h3>24K Gold</h3>
+<div class="price" id="r24">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+<div class="card">
+<h3>22K Gold</h3>
+<div class="price" id="r22">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+<div class="card">
+<h3>18K Gold</h3>
+<div class="price" id="r18">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+<div class="card">
+<h3>14K Gold</h3>
+<div class="price" id="r14">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+<div class="card">
+<h3>Silver</h3>
+<div class="price" id="silver">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+</div>
+<p class="note">Rates are manually updated. Please confirm local jewellery prices.</p>
+</section>
+
+<section id="calculator" class="panel hidden">
+<h2 id="calcTitle">Jewellery Price Calculator</h2>
+
+<label>Metal</label>
+<select id="metal" onchange="updatePurity()">
+<option value="gold">Gold</option>
+<option value="silver">Silver</option>
+</select>
+
+<label>Purity</label>
+<select id="purity">
+<option value="24">24K</option>
+<option value="22" selected>22K</option>
+<option value="18">18K</option>
+<option value="14">14K</option>
+</select>
+
+<label>Weight (Grams)</label>
+<input type="number" id="weight" placeholder="Enter weight" min="0" step="0.001">
+
+<label>Making Charges (%)</label>
+<input type="number" id="making" value="10" min="0">
+
+<label>GST (%)</label>
+<input type="number" id="gst" value="3" min="0">
+
+<button class="primary" onclick="calculate()">Calculate Final Price</button>
+
+<div class="result" id="result">
+Your estimated jewellery price will appear here.
+</div>
+</section>
+
+<section id="admin" class="panel hidden">
+<h2>Manual Rate Update</h2>
+<p class="note">Enter the latest rate per gram in INR.</p>
+
+<label>24K Gold Rate (₹)</label>
+<input type="number" id="edit24" placeholder="24K rate">
+
+<label>22K Gold Rate (₹)</label>
+<input type="number" id="edit22" placeholder="22K rate">
+
+<label>18K Gold Rate (₹)</label>
+<input type="number" id="edit18" placeholder="18K rate">
+
+<label>Silver Rate (₹)</label>
+<input type="number" id="editSilver" placeholder="Silver rate">
+
+<button class="primary" onclick="saveRates()">Save Today's Rates</button>
+<p class="note">14K rate is automatically calculated using 24K rate.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 GoldRate.in</p>
+<p>Gold & Silver Rates | Tamil & English</p>
+<p>Rates are indicative and subject to change.</p>
+</footer>
+
+<script>
+let rates = {
+r24:0,
+r22:0,
+r18:0,
+silver:0
+};
+
+let tamil = false;
+
+function loadRates(){
+try{
+const saved=localStorage.getItem("goldrate_rates");
+if(saved) rates=Object.assign(rates,JSON.parse(saved));
+}catch(e){}
+displayRates();
+}
+
+function displayRates(){
+document.getElementById("r24").innerText="₹ "+rates.r24.toLocaleString("en-IN");
+document.getElementById("r22").innerText="₹ "+rates.r22.toLocaleString("en-IN");
+document.getElementById("r18").innerText="₹ "+rates.r18.toLocaleString("en-IN");
+document.getElementById("r14").innerText="₹ "+(rates.r24*14/24).toLocaleString("en-IN",{maximumFractionDigits:2});
+document.getElementById("silver").innerText="₹ "+rates.silver.toLocaleString("en-IN");
+}
+
+function saveRates(){
+let a=Number(document.getElementById("edit24").value);
+let b=Number(document.getElementById("edit22").value);
+let c=Number(document.getElementById("edit18").value);
+let d=Number(document.getElementById("editSilver").value);
+
+if(![a,b,c,d].every(x=>Number.isFinite(x)&&x>0)){
+alert("Please enter all four valid rates.");
+return;
+}
+
+rates={r24:a,r22:b,r18:c,silver:d};
+
+localStorage.setItem("goldrate_rates",JSON.stringify(rates));
+displayRates();
+alert("Rates saved successfully!");
+}
+
+function updatePurity(){
+let metal=document.getElementById("metal").value;
+let purity=document.getElementById("purity");
+purity.innerHTML=metal==="gold"
+?'<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option><option value="14">14K</option>'
+:'<option value="silver" selected>Silver</option>';
+}
+
+function calculate(){
+let metal=document.getElementById("metal").value;
+let purity=document.getElementById("purity").value;
+let grams=Number(document.getElementById("weight").value);
+let making=Number(document.getElementById("making").value);
+let gst=Number(document.getElementById("gst").value);
+
+if(!Number.isFinite(grams)||grams<=0||
+!Number.isFinite(making)||making<0||
+!Number.isFinite(gst)||gst<0){
+alert("Please enter valid values.");
+return;
+}
+
+let rate=metal==="silver"
+?rates.silver
+:purity==="24"?rates.r24
+:purity==="22"?rates.r22
+:purity==="18"?rates.r18
+:rates.r24*14/24;
+
+if(rate<=0){
+alert("Please update the metal rate first.");
+return;
+}
+
+let goldValue=rate*grams;
+let makingValue=goldValue*making/100;
+let subtotal=goldValue+makingValue;
+let tax=subtotal*gst/100;
+let total=subtotal+tax;
+
+document.getElementById("result").innerHTML=
+"Metal Value: ₹ "+goldValue.toFixed(2)+
+"<br>Making Charges: ₹ "+makingValue.toFixed(2)+
+"<br>GST: ₹ "+tax.toFixed(2)+
+"<hr><b>Finally, it's approximately...</b><br><strong>₹ "+total.toLocaleString("en-IN",{maximumFractionDigits:2})+"</strong>";
+}
+
+function showSection(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+}
+
+function toggleLanguage(){
+tamil=!tamil;
+document.getElementById("tagline").innerText=tamil
+?"இந்திய தங்கம் மற்றும் வெள்ளி விலை"
+:"India Gold & Silver Market Rates";
+document.getElementById("rateTitle").innerText=tamil
+?"இன்றைய தங்க விலை"
+:"Today's Gold Rates";
+document.getElementById("calcTitle").innerText=tamil
+?"நகை விலை கணிப்பான்"
+:"Jewellery Price Calculator";
+}
+
+document.getElementById("today").innerText=
+"Date: "+new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+
+loadRates();
+</script>
+</body>
+</html>
