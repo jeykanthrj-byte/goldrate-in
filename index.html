@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,10 +9,13 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1019;color:#f5f5f5;font-family:Arial,sans-serif}
-header{background:#111a27;padding:20px;border-bottom:1px solid #343d4a}
+header{background:#111a27;padding:16px 20px;border-bottom:1px solid #343d4a;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-size:27px;font-weight:bold;color:#e9bd64}
 .logo span{color:white}
-header p{color:#aab2c0;margin-bottom:0}
+header p{color:#aab2c0;margin:5px 0 0}
+.header-left{min-width:0}
+.jeweller{font-size:12px;line-height:1.45;text-align:right;color:#e9bd64;white-space:nowrap}
+.jeweller span{display:block;color:#aab2c0;font-size:11px}
 nav{display:flex;gap:10px;padding:14px;justify-content:center;flex-wrap:wrap}
 button,select,input{font:inherit}
 button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px}
@@ -40,9 +42,13 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 .hidden{display:none!important}
 .status{text-align:center;color:#aab2c0;margin:12px 0}
 @media(max-width:600px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.card{padding:12px 5px}
-.price{font-size:20px}
+ header{padding:14px}
+ .logo{font-size:23px}
+ .jeweller{font-size:10px}
+ .jeweller span{font-size:10px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .card{padding:12px 5px}
+ .price{font-size:20px}
 }
 </style>
 </head>
@@ -50,14 +56,17 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 <body>
 
 <header>
-<div class="logo">GOLD<span>RATE</span>.IN</div>
-<p id="tagline">India Gold & Silver Market Rates</p>
+  <div class="header-left">
+    <div class="logo">GOLD<span>RATE</span>.IN</div>
+    <p id="tagline">India Gold & Silver Market Rates</p>
+  </div>
+  <div class="jeweller">A Rajeswari Jewellers<span>Tiruchendur</span></div>
 </header>
 
 <nav>
-<button class="active" data-section="home">Home</button>
-<button data-section="calculator">Calculator</button>
-<button data-section="admin">Admin Login</button>
+<button class="active" data-section="home" data-en="Home" data-ta="முகப்பு">Home</button>
+<button data-section="calculator" data-en="Calculator" data-ta="கணிப்பான்">Calculator</button>
+<button data-section="admin" data-en="Admin Login" data-ta="நிர்வாகி உள்நுழைவு">Admin Login</button>
 <button id="languageBtn">தமிழ் / English</button>
 </nav>
 
@@ -65,55 +74,29 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 
 <section id="home">
 <p class="date" id="today"></p>
-<h2 class="heading" id="rateTitle">Today's Gold Rates</h2>
+<h2 class="heading" id="rateTitle">Today's Gold & Silver Rates</h2>
 
 <div class="grid">
-
-<div class="card">
-<h3>24K Gold</h3>
-<div class="price" id="r24">₹ --</div>
-<div class="unit">Per Gram</div>
+  <div class="card"><h3>24K Gold</h3><div class="price" id="r24">₹ --</div><div class="unit" data-en="Per Gram" data-ta="ஒரு கிராமுக்கு">Per Gram</div></div>
+  <div class="card"><h3>22K Gold</h3><div class="price" id="r22">₹ --</div><div class="unit" data-en="Per Gram" data-ta="ஒரு கிராமுக்கு">Per Gram</div></div>
+  <div class="card"><h3>18K Gold</h3><div class="price" id="r18">₹ --</div><div class="unit" data-en="Per Gram" data-ta="ஒரு கிராமுக்கு">Per Gram</div></div>
+  <div class="card"><h3>14K Gold</h3><div class="price" id="r14">₹ --</div><div class="unit" data-en="Per Gram" data-ta="ஒரு கிராமுக்கு">Per Gram</div></div>
+  <div class="card"><h3 data-en="Silver" data-ta="வெள்ளி">Silver</h3><div class="price" id="silver">₹ --</div><div class="unit" data-en="Per Gram" data-ta="ஒரு கிராமுக்கு">Per Gram</div></div>
 </div>
 
-<div class="card">
-<h3>22K Gold</h3>
-<div class="price" id="r22">₹ --</div>
-<div class="unit">Per Gram</div>
-</div>
-
-<div class="card">
-<h3>18K Gold</h3>
-<div class="price" id="r18">₹ --</div>
-<div class="unit">Per Gram</div>
-</div>
-
-<div class="card">
-<h3>14K Gold</h3>
-<div class="price" id="r14">₹ --</div>
-<div class="unit">Per Gram</div>
-</div>
-
-<div class="card">
-<h3>Silver</h3>
-<div class="price" id="silver">₹ --</div>
-<div class="unit">Per Gram</div>
-</div>
-
-</div>
-
-<p class="note">Rates are manually updated. Please confirm local jewellery prices.</p>
+<p class="note" id="rateNote">Rates are manually updated. Please confirm local jewellery prices.</p>
 </section>
 
 <section id="calculator" class="panel hidden">
 <h2 id="calcTitle">Jewellery Price Calculator</h2>
 
-<label>Metal</label>
+<label id="metalLabel">Metal</label>
 <select id="metal">
 <option value="gold">Gold</option>
 <option value="silver">Silver</option>
 </select>
 
-<label>Purity</label>
+<label id="purityLabel">Purity</label>
 <select id="purity">
 <option value="24">24K</option>
 <option value="22" selected>22K</option>
@@ -121,32 +104,28 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 <option value="14">14K</option>
 </select>
 
-<label>Weight (Grams)</label>
+<label id="weightLabel">Weight (Grams)</label>
 <input type="number" id="weight" placeholder="Enter weight" min="0" step="0.001">
 
-<label>Making Charges (%)</label>
+<label id="makingLabel">Making Charges (%)</label>
 <input type="number" id="making" value="10" min="0">
 
-<label>GST (%)</label>
+<label id="gstLabel">GST (%)</label>
 <input type="number" id="gst" value="3" min="0">
 
 <button class="primary" id="calculateBtn">Calculate Final Price</button>
-
-<div class="result" id="result">
-Your estimated jewellery price will appear here.
-</div>
+<div class="result" id="result">Your estimated jewellery price will appear here.</div>
 </section>
 
 <section id="admin" class="panel hidden">
-
 <div id="loginBox">
-<h2>Admin Login</h2>
-<p class="note">Only authorized administrator can update rates.</p>
+<h2 id="adminTitle">Admin Login</h2>
+<p class="note" id="adminNote">Only authorized administrator can update rates.</p>
 
-<label>Email Address</label>
+<label id="emailLabel">Email Address</label>
 <input type="email" id="adminEmail" placeholder="Admin email">
 
-<label>Password</label>
+<label id="passwordLabel">Password</label>
 <input type="password" id="adminPassword" placeholder="Password">
 
 <button class="primary" id="loginBtn">Login</button>
@@ -154,62 +133,39 @@ Your estimated jewellery price will appear here.
 </div>
 
 <div id="adminPanel" class="hidden">
-<h2>Manual Rate Update</h2>
-<p class="note">Enter latest rate per gram in INR.</p>
+<h2 id="updateTitle">Manual Rate Update</h2>
+<p class="note" id="updateNote">Enter latest rate per gram in INR.</p>
 
-<label>14K Gold Rate (₹)</label>
-<input type="number" id="edit14" placeholder="14K rate">
-
-<label>18K Gold Rate (₹)</label>
+<label id="gold18Label">18K Gold Rate (₹)</label>
 <input type="number" id="edit18" placeholder="18K rate">
 
-<label>22K Gold Rate (₹)</label>
+<label id="gold22Label">22K Gold Rate (₹)</label>
 <input type="number" id="edit22" placeholder="22K rate">
 
-<label>24K Gold Rate (₹)</label>
+<label id="gold24Label">24K Gold Rate (₹)</label>
 <input type="number" id="edit24" placeholder="24K rate">
 
-<label>Silver Rate (₹)</label>
+<label id="silverLabel">Silver Rate (₹)</label>
 <input type="number" id="editSilver" placeholder="Silver rate">
 
 <button class="primary" id="saveBtn">Save Today's Rates</button>
-
 <button class="secondary" id="logoutBtn">Logout</button>
-
 <p class="note" id="saveStatus"></p>
 </div>
-
 </section>
 
 </main>
 
 <footer>
 <p>© 2026 GoldRate.in</p>
-<p>Gold & Silver Rates | Tamil & English</p>
-<p>Rates are indicative and subject to change.</p>
+<p id="footerLine">Gold & Silver Rates | Tamil & English</p>
+<p id="footerNote">Rates are indicative and subject to change.</p>
 </footer>
 
 <script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
- getFirestore,
- doc,
- setDoc,
- onSnapshot,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-// FIREBASE CONFIGURATION
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyAHTx6UlmzI0LYuZcO2zAruTEUwVWa1-sU",
@@ -220,300 +176,231 @@ const firebaseConfig = {
  appId: "1:518675275737:web:269a21154c63152d32c3c8"
 };
 
-// INITIALIZE FIREBASE
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-
 const rateRef = doc(db,"rates","current");
 
-let rates = {
- gold24:0,
- gold22:0,
- gold18:0,
- gold14:0,
- silver:0
-};
-
+let rates = {gold24:0,gold22:0,gold18:0,gold14:0,silver:0};
 let tamil = false;
 let currentUser = null;
 
-// DATE
+const translations = {
+ en: {
+  tagline:"India Gold & Silver Market Rates", rateTitle:"Today's Gold & Silver Rates",
+  rateNote:"Rates are manually updated. Please confirm local jewellery prices.",
+  calcTitle:"Jewellery Price Calculator", metalLabel:"Metal", gold:"Gold", silver:"Silver",
+  purityLabel:"Purity", weightLabel:"Weight (Grams)", weightPlaceholder:"Enter weight",
+  makingLabel:"Making Charges (%)", gstLabel:"GST (%)", calculateBtn:"Calculate Final Price",
+  resultStart:"Your estimated jewellery price will appear here.",
+  adminTitle:"Admin Login", adminNote:"Only authorized administrator can update rates.",
+  emailLabel:"Email Address", emailPlaceholder:"Admin email", passwordLabel:"Password",
+  passwordPlaceholder:"Password", loginBtn:"Login", updateTitle:"Manual Rate Update",
+  updateNote:"Enter latest rate per gram in INR.", gold18Label:"18K Gold Rate (₹)",
+  gold22Label:"22K Gold Rate (₹)", gold24Label:"24K Gold Rate (₹)", silverLabel:"Silver Rate (₹)",
+  silverPlaceholder:"Silver rate", saveBtn:"Save Today's Rates", logoutBtn:"Logout",
+  footerLine:"Gold & Silver Rates | Tamil & English",
+  footerNote:"Rates are indicative and subject to change.",
+  datePrefix:"Date: ", perGram:"Per Gram", enterBoth:"Enter email and password.",
+  loggingIn:"Logging in...", loginSuccess:"Login successful!",
+  loginFailed:"Login failed: ", loginFirst:"Please login first.",
+  invalidRates:"Please enter all four valid rates.", saving:"Saving rates...",
+  saved:"Rates saved successfully!", saveFailed:"Save failed: ",
+  loggedOut:"Logged out successfully.", logoutFailed:"Logout failed: ",
+  validValues:"Please enter valid values.", updateFirst:"Please update the metal rate first.",
+  metalValue:"Metal Value", makingValue:"Making Charges", gstValue:"GST",
+  finalApprox:"Finally, it's approximately..."
+ },
+ ta: {
+  tagline:"இந்திய தங்கம் மற்றும் வெள்ளி சந்தை விலைகள்", rateTitle:"இன்றைய தங்கம் மற்றும் வெள்ளி விலைகள்",
+  rateNote:"விலைகள் கைமுறையாகப் புதுப்பிக்கப்படுகின்றன. உள்ளூர் நகைக்கடையில் உறுதிப்படுத்தவும்.",
+  calcTitle:"நகை விலை கணிப்பான்", metalLabel:"உலோகம்", gold:"தங்கம்", silver:"வெள்ளி",
+  purityLabel:"தரம்", weightLabel:"எடை (கிராம்)", weightPlaceholder:"எடையை உள்ளிடவும்",
+  makingLabel:"செய்கூலி (%)", gstLabel:"GST (%)", calculateBtn:"இறுதி விலையைக் கணக்கிடு",
+  resultStart:"உங்கள் நகையின் தோராயமான விலை இங்கே தோன்றும்.",
+  adminTitle:"நிர்வாகி உள்நுழைவு", adminNote:"அங்கீகரிக்கப்பட்ட நிர்வாகி மட்டுமே விலைகளைப் புதுப்பிக்க முடியும்.",
+  emailLabel:"மின்னஞ்சல் முகவரி", emailPlaceholder:"நிர்வாகி மின்னஞ்சல்", passwordLabel:"கடவுச்சொல்",
+  passwordPlaceholder:"கடவுச்சொல்", loginBtn:"உள்நுழை", updateTitle:"விலைகளை கைமுறையாகப் புதுப்பிக்கவும்",
+  updateNote:"ஒரு கிராமுக்கான சமீபத்திய விலையை ரூபாயில் உள்ளிடவும்.",
+  gold18Label:"18K தங்க விலை (₹)", gold22Label:"22K தங்க விலை (₹)",
+  gold24Label:"24K தங்க விலை (₹)", silverLabel:"வெள்ளி விலை (₹)",
+  silverPlaceholder:"வெள்ளி விலை", saveBtn:"இன்றைய விலைகளைச் சேமி", logoutBtn:"வெளியேறு",
+  footerLine:"தங்கம் மற்றும் வெள்ளி விலைகள் | தமிழ் & ஆங்கிலம்",
+  footerNote:"விலைகள் தோராயமானவை; மாறக்கூடும்.",
+  datePrefix:"தேதி: ", perGram:"ஒரு கிராமுக்கு", enterBoth:"மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.",
+  loggingIn:"உள்நுழைகிறது...", loginSuccess:"வெற்றிகரமாக உள்நுழைந்தீர்கள்!",
+  loginFailed:"உள்நுழைவு தோல்வி: ", loginFirst:"முதலில் உள்நுழையவும்.",
+  invalidRates:"நான்கு விலைகளையும் சரியாக உள்ளிடவும்.", saving:"விலைகள் சேமிக்கப்படுகின்றன...",
+  saved:"விலைகள் வெற்றிகரமாகச் சேமிக்கப்பட்டன!", saveFailed:"சேமிக்க முடியவில்லை: ",
+  loggedOut:"வெற்றிகரமாக வெளியேறிவிட்டீர்கள்.", logoutFailed:"வெளியேற முடியவில்லை: ",
+  validValues:"சரியான மதிப்புகளை உள்ளிடவும்.", updateFirst:"முதலில் உலோகத்தின் விலையைப் புதுப்பிக்கவும்.",
+  metalValue:"உலோகத்தின் விலை", makingValue:"செய்கூலி", gstValue:"GST",
+  finalApprox:"இறுதியாக, தோராயமாக..."
+ }
+};
 
-document.getElementById("today").innerText =
-"Date: " + new Date().toLocaleDateString("en-IN",{
- day:"2-digit",
- month:"long",
- year:"numeric"
-});
+function t(key){return translations[tamil ? "ta" : "en"][key] || key;}
 
-// DISPLAY RATES
+function updateDate(){
+ document.getElementById("today").innerText =
+ t("datePrefix") + new Date().toLocaleDateString(tamil ? "ta-IN" : "en-IN",{
+  day:"2-digit",month:"long",year:"numeric"
+ });
+}
+
+function applyLanguage(){
+ const keys = [
+  "tagline","rateTitle","rateNote","calcTitle","metalLabel","purityLabel",
+  "weightLabel","makingLabel","gstLabel","calculateBtn","adminTitle","adminNote",
+  "emailLabel","passwordLabel","loginBtn","updateTitle","updateNote","gold18Label",
+  "gold22Label","gold24Label","silverLabel","saveBtn","logoutBtn","footerLine","footerNote"
+ ];
+ keys.forEach(id=>{const el=document.getElementById(id); if(el)el.innerText=t(id);});
+ document.querySelectorAll("[data-en][data-ta]").forEach(el=>{
+  el.innerText = tamil ? el.dataset.ta : el.dataset.en;
+ });
+ document.getElementById("metal").options[0].text=t("gold");
+ document.getElementById("metal").options[1].text=t("silver");
+ document.getElementById("weight").placeholder=t("weightPlaceholder");
+ document.getElementById("adminEmail").placeholder=t("emailPlaceholder");
+ document.getElementById("adminPassword").placeholder=t("passwordPlaceholder");
+ document.getElementById("edit18").placeholder=tamil ? "18K விலை" : "18K rate";
+ document.getElementById("edit22").placeholder=tamil ? "22K விலை" : "22K rate";
+ document.getElementById("edit24").placeholder=tamil ? "24K விலை" : "24K rate";
+ document.getElementById("editSilver").placeholder=t("silverPlaceholder");
+ document.getElementById("result").innerText=t("resultStart");
+ document.querySelectorAll("nav button[data-section]").forEach(btn=>{
+  btn.innerText=tamil ? btn.dataset.ta : btn.dataset.en;
+ });
+ document.getElementById("languageBtn").innerText=tamil ? "English" : "தமிழ்";
+ updateDate();
+}
 
 function displayRates(){
-
- document.getElementById("r24").innerText =
- "₹ "+rates.gold24.toLocaleString("en-IN");
-
- document.getElementById("r22").innerText =
- "₹ "+rates.gold22.toLocaleString("en-IN");
-
- document.getElementById("r18").innerText =
- "₹ "+rates.gold18.toLocaleString("en-IN");
-
- document.getElementById("r14").innerText =
- "₹ "+rates.gold14.toLocaleString("en-IN");
-
- document.getElementById("silver").innerText =
- "₹ "+rates.silver.toLocaleString("en-IN");
+ document.getElementById("r24").innerText="₹ "+rates.gold24.toLocaleString("en-IN");
+ document.getElementById("r22").innerText="₹ "+rates.gold22.toLocaleString("en-IN");
+ document.getElementById("r18").innerText="₹ "+rates.gold18.toLocaleString("en-IN");
+ document.getElementById("r14").innerText="₹ "+rates.gold14.toLocaleString("en-IN");
+ document.getElementById("silver").innerText="₹ "+rates.silver.toLocaleString("en-IN");
 }
 
-// REAL TIME FIRESTORE LISTENER
+updateDate();
 
 onSnapshot(rateRef,(snapshot)=>{
-
  if(snapshot.exists()){
-
- const data = snapshot.data();
-
- rates = {
-  gold24:Number(data.gold24 || 0),
-  gold22:Number(data.gold22 || 0),
-  gold18:Number(data.gold18 || 0),
-  gold14:Number(data.gold14 || 0),
-  silver:Number(data.silver || 0)
- };
-
- displayRates();
-
+  const data=snapshot.data();
+  rates={
+   gold24:Number(data.gold24||0),
+   gold22:Number(data.gold22||0),
+   gold18:Number(data.gold18||0),
+   gold14:Number(data.gold14||0),
+   silver:Number(data.silver||0)
+  };
+  displayRates();
  }
-
-},(error)=>{
-
- console.error(error);
-
-});
-
-// SECTION NAVIGATION
+},error=>console.error(error));
 
 function showSection(id,btn){
-
- document.querySelectorAll("main section")
- .forEach(s=>s.classList.add("hidden"));
-
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
-
- document.querySelectorAll("nav button[data-section]")
- .forEach(b=>b.classList.remove("active"));
-
+ document.querySelectorAll("nav button[data-section]").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
 }
-
-document.querySelectorAll("nav button[data-section]")
-.forEach(btn=>{
- btn.addEventListener("click",()=>{
-  showSection(btn.dataset.section,btn);
- });
+document.querySelectorAll("nav button[data-section]").forEach(btn=>{
+ btn.addEventListener("click",()=>showSection(btn.dataset.section,btn));
 });
-
-// ADMIN LOGIN
 
 document.getElementById("loginBtn").addEventListener("click",async()=>{
-
- const email =
- document.getElementById("adminEmail").value.trim();
-
- const password =
- document.getElementById("adminPassword").value;
-
- const status =
- document.getElementById("loginStatus");
-
- if(!email || !password){
-  status.innerText="Enter email and password.";
-  return;
- }
-
- status.innerText="Logging in...";
-
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const status=document.getElementById("loginStatus");
+ if(!email||!password){status.innerText=t("enterBoth");return;}
+ status.innerText=t("loggingIn");
  try{
-
- await signInWithEmailAndPassword(auth,email,password);
-
- status.innerText="Login successful!";
-
+  await signInWithEmailAndPassword(auth,email,password);
+  status.innerText=t("loginSuccess");
  }catch(error){
-
- console.error(error);
- status.innerText="Login failed: "+error.message;
-
+  console.error(error);
+  status.innerText=t("loginFailed")+error.message;
  }
-
 });
 
-// AUTHENTICATION STATE
-
-onAuthStateChanged(auth,(user)=>{
-
+onAuthStateChanged(auth,user=>{
  currentUser=user;
-
- const loginBox=document.getElementById("loginBox");
- const adminPanel=document.getElementById("adminPanel");
-
- if(user){
-
- loginBox.classList.add("hidden");
- adminPanel.classList.remove("hidden");
-
- }else{
-
- loginBox.classList.remove("hidden");
- adminPanel.classList.add("hidden");
-
- }
-
+ document.getElementById("loginBox").classList.toggle("hidden",!!user);
+ document.getElementById("adminPanel").classList.toggle("hidden",!user);
 });
-
-// SAVE RATES TO FIRESTORE
 
 document.getElementById("saveBtn").addEventListener("click",async()=>{
-
- if(!currentUser){
-  alert("Please login first.");
-  return;
- }
-
+ if(!currentUser){alert(t("loginFirst"));return;}
  const a=Number(document.getElementById("edit24").value);
  const b=Number(document.getElementById("edit22").value);
  const c=Number(document.getElementById("edit18").value);
  const d=Number(document.getElementById("editSilver").value);
-
  if(![a,b,c,d].every(x=>Number.isFinite(x)&&x>0)){
-  alert("Please enter all four valid rates.");
-  return;
+  alert(t("invalidRates"));return;
  }
-
  const newRates={
-  gold24:a,
-  gold22:b,
-  gold18:c,
+  gold24:a,gold22:b,gold18:c,
   gold14:Number((a*14/24).toFixed(2)),
-  silver:d,
-  updatedAt:serverTimestamp()
+  silver:d,updatedAt:serverTimestamp()
  };
-
  const status=document.getElementById("saveStatus");
- status.innerText="Saving rates...";
-
+ status.innerText=t("saving");
  try{
-
- await setDoc(rateRef,newRates,{merge:true});
-
- status.innerText="Rates saved successfully!";
-
+  await setDoc(rateRef,newRates,{merge:true});
+  status.innerText=t("saved");
  }catch(error){
-
- console.error(error);
- status.innerText="Save failed: "+error.message;
-
+  console.error(error);
+  status.innerText=t("saveFailed")+error.message;
  }
-
 });
-
-// LOGOUT
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
-
  try{
   await signOut(auth);
-  alert("Logged out successfully.");
- }catch(error){
-  alert(error.message);
- }
-
+  alert(t("loggedOut"));
+ }catch(error){alert(t("logoutFailed")+error.message);}
 });
-
-// CALCULATOR PURITY
 
 document.getElementById("metal").addEventListener("change",()=>{
-
- const metal=document.getElementById("metal").value;
  const purity=document.getElementById("purity");
-
- purity.innerHTML=metal==="gold"
- ? '<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option><option value="14">14K</option>'
- : '<option value="silver" selected>Silver</option>';
-
+ purity.innerHTML=document.getElementById("metal").value==="gold"
+  ? '<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option><option value="14">14K</option>'
+  : '<option value="silver" selected>Silver</option>';
 });
 
-// CALCULATOR
-
 document.getElementById("calculateBtn").addEventListener("click",()=>{
-
  const metal=document.getElementById("metal").value;
  const purity=document.getElementById("purity").value;
-
  const grams=Number(document.getElementById("weight").value);
  const making=Number(document.getElementById("making").value);
  const gst=Number(document.getElementById("gst").value);
-
- if(!Number.isFinite(grams)||grams<=0||
- !Number.isFinite(making)||making<0||
- !Number.isFinite(gst)||gst<0){
-
- alert("Please enter valid values.");
- return;
-
+ if(!Number.isFinite(grams)||grams<=0||!Number.isFinite(making)||making<0||!Number.isFinite(gst)||gst<0){
+  alert(t("validValues"));return;
  }
-
- let rate=metal==="silver"
- ? rates.silver
- : purity==="24"?rates.gold24
- : purity==="22"?rates.gold22
- : purity==="18"?rates.gold18
- : rates.gold14;
-
- if(rate<=0){
-  alert("Please update the metal rate first.");
-  return;
- }
-
+ const rate=metal==="silver"?rates.silver:
+  purity==="24"?rates.gold24:purity==="22"?rates.gold22:purity==="18"?rates.gold18:rates.gold14;
+ if(rate<=0){alert(t("updateFirst"));return;}
  const metalValue=rate*grams;
  const makingValue=metalValue*making/100;
  const subtotal=metalValue+makingValue;
  const tax=subtotal*gst/100;
  const total=subtotal+tax;
-
  document.getElementById("result").innerHTML=
- "Metal Value: ₹ "+metalValue.toFixed(2)+
- "<br>Making Charges: ₹ "+makingValue.toFixed(2)+
- "<br>GST: ₹ "+tax.toFixed(2)+
- "<hr><b>Finally, it's approximately...</b><br><strong>₹ "+
- total.toLocaleString("en-IN",{maximumFractionDigits:2})+
- "</strong>";
-
+  t("metalValue")+": ₹ "+metalValue.toFixed(2)+
+  "<br>"+t("makingValue")+": ₹ "+makingValue.toFixed(2)+
+  "<br>"+t("gstValue")+": ₹ "+tax.toFixed(2)+
+  "<hr><b>"+t("finalApprox")+"</b><br><strong>₹ "+
+  total.toLocaleString("en-IN",{maximumFractionDigits:2})+"</strong>";
 });
-
-// LANGUAGE
 
 document.getElementById("languageBtn").addEventListener("click",()=>{
-
  tamil=!tamil;
-
- document.getElementById("tagline").innerText=tamil
- ? "இந்திய தங்கம் மற்றும் வெள்ளி விலை"
- : "India Gold & Silver Market Rates";
-
- document.getElementById("rateTitle").innerText=tamil
- ? "இன்றைய தங்க விலை"
- : "Today's Gold Rates";
-
- document.getElementById("calcTitle").innerText=tamil
- ? "நகை விலை கணிப்பான்"
- : "Jewellery Price Calculator";
-
+ applyLanguage();
 });
 
+applyLanguage();
 </script>
 </body>
 </html>
