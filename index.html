@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,15 +68,10 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 <h2 class="heading" id="rateTitle">Today's Gold Rates</h2>
 
 <div class="grid">
-<div class="card">
-<h3>14K Gold</h3>
-<div class="price" id="r14">₹ --</div>
-<div class="unit">Per Gram</div>
-</div>
 
 <div class="card">
-<h3>18K Gold</h3>
-<div class="price" id="r18">₹ --</div>
+<h3>24K Gold</h3>
+<div class="price" id="r24">₹ --</div>
 <div class="unit">Per Gram</div>
 </div>
 
@@ -86,8 +82,14 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 </div>
 
 <div class="card">
-<h3>24K Gold</h3>
-<div class="price" id="r24">₹ --</div>
+<h3>18K Gold</h3>
+<div class="price" id="r18">₹ --</div>
+<div class="unit">Per Gram</div>
+</div>
+
+<div class="card">
+<h3>14K Gold</h3>
+<div class="price" id="r14">₹ --</div>
 <div class="unit">Per Gram</div>
 </div>
 
@@ -96,9 +98,9 @@ footer{text-align:center;padding:30px;color:#9ca6b6;font-size:13px}
 <div class="price" id="silver">₹ --</div>
 <div class="unit">Per Gram</div>
 </div>
+
 </div>
 
-<p class="note" id="rateStatus">Connecting to Firebase...</p>
 <p class="note">Rates are manually updated. Please confirm local jewellery prices.</p>
 </section>
 
@@ -195,7 +197,6 @@ from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
  getFirestore,
  doc,
- getDoc,
  setDoc,
  onSnapshot,
  serverTimestamp
@@ -251,17 +252,17 @@ document.getElementById("today").innerText =
 
 function displayRates(){
 
- document.getElementById("r14").innerText =
- "₹ "+rates.gold14.toLocaleString("en-IN");
-
- document.getElementById("r18").innerText =
- "₹ "+rates.gold18.toLocaleString("en-IN");
+ document.getElementById("r24").innerText =
+ "₹ "+rates.gold24.toLocaleString("en-IN");
 
  document.getElementById("r22").innerText =
  "₹ "+rates.gold22.toLocaleString("en-IN");
 
- document.getElementById("r24").innerText =
- "₹ "+rates.gold24.toLocaleString("en-IN");
+ document.getElementById("r18").innerText =
+ "₹ "+rates.gold18.toLocaleString("en-IN");
+
+ document.getElementById("r14").innerText =
+ "₹ "+rates.gold14.toLocaleString("en-IN");
 
  document.getElementById("silver").innerText =
  "₹ "+rates.silver.toLocaleString("en-IN");
@@ -285,22 +286,11 @@ onSnapshot(rateRef,(snapshot)=>{
 
  displayRates();
 
- document.getElementById("rateStatus").innerText =
- "Rates updated from Firebase";
-
- }else{
-
- document.getElementById("rateStatus").innerText =
- "Rates not available yet";
-
  }
 
 },(error)=>{
 
  console.error(error);
-
- document.getElementById("rateStatus").innerText =
- "Unable to load rates. Please try again.";
 
 });
 
